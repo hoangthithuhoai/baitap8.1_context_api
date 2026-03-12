@@ -1,98 +1,139 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import React from 'react';
+import { Image, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
 
-export default function HomeScreen() {
+export default function ExplorerScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    // Dùng ScrollView để có thể lướt màn hình lên xuống
+    <ScrollView style={styles.container} showsVerticalScrollIndicator={false}>
+      
+      {/* KHỐI 1: THANH TÌM KIẾM CÓ ICON */}
+      <View style={styles.topBar}>
+        {/* Nút Location */}
+        <TouchableOpacity style={styles.locationBtn}>
+          <Ionicons name="location-outline" size={24} color="#333" />
+        </TouchableOpacity>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+        {/* Khối Search */}
+        <View style={styles.searchContainer}>
+          <TextInput placeholder="Search for meals or area" style={styles.searchInput} />
+          <Ionicons name="search-outline" size={20} color="#888" />
+        </View>
+      </View>
+
+      {/* KHỐI 2: TOP CATEGORIES (Cuộn ngang) */}
+      <View style={styles.sectionHeader}>
+        <Text style={styles.sectionTitle}>Top Categories</Text>
+        <TouchableOpacity>
+          <Text style={styles.filterText}>Y Filter</Text>
+        </TouchableOpacity>
+      </View>
+      
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.categoryScroll}>
+        <TouchableOpacity style={styles.categoryItem}>
+          <Image source={{uri: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?w=500'}} style={styles.categoryImg} />
+          <Text style={styles.categoryText}>Pizza</Text>
+        </TouchableOpacity>
+        
+        <TouchableOpacity style={styles.categoryItem}>
+          <Image source={{uri: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500'}} style={styles.categoryImg} />
+          <Text style={styles.categoryText}>Burgers</Text>
+        </TouchableOpacity>
+        
+        <TouchableOpacity style={styles.categoryItem}>
+          <Image source={{uri: 'https://images.unsplash.com/photo-1600891964092-4316c288032e?w=500'}} style={styles.categoryImg} />
+          <Text style={styles.categoryText}>Steak</Text>
+        </TouchableOpacity>
+      </ScrollView>
+
+      {/* KHỐI 3: POPULAR ITEMS  */}
+      <View style={styles.sectionHeader}>
+        <Text style={styles.sectionTitle}>Popular Items</Text>
+        <TouchableOpacity>
+          <Text style={styles.viewAllText}>View all</Text>
+        </TouchableOpacity>
+      </View>
+
+      <View style={styles.popularRow}>
+        <TouchableOpacity style={styles.card}>
+          <Image source={{uri: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=500'}} style={styles.cardImg} />
+          <Text style={styles.cardTitle}>Food 1</Text>
+          <Text style={styles.cardSub}>By Viet Nam</Text>
+          <Text style={styles.cardPrice}>1$</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.card}>
+          <Image source={{uri: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=500'}} style={styles.cardImg} />
+          <Text style={styles.cardTitle}>Food 2</Text>
+          <Text style={styles.cardSub}>By Healthy</Text>
+          <Text style={styles.cardPrice}>3$</Text>
+        </TouchableOpacity>
+      </View>
+
+    </ScrollView>
   );
 }
 
+
 const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
+  container: { flex: 1, backgroundColor: '#fff', padding: 20 },
+  
+
+
+  topBar: { 
+    flexDirection: 'row', 
+    alignItems: 'center', 
+    marginTop: 10, 
+    marginBottom: 25 
+  },
+  
+  // Nút Location bên trái
+  locationBtn: { 
+    backgroundColor: '#fff', 
+    padding: 12, 
+    borderRadius: 8, 
+    marginRight: 10,
+    borderWidth: 1,
+    borderColor: '#eee'
+  },
+  
+  
+  searchContainer: { 
+    flex: 1, 
+    flexDirection: 'row', 
     alignItems: 'center',
-    gap: 8,
+    backgroundColor: '#fcfcfc', 
+    borderRadius: 8, 
+    paddingHorizontal: 15,
+    height: 50,
+    borderWidth: 1,
+    borderColor: '#eee'
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  
+  // Ô nhập chữ
+  searchInput: { 
+    flex: 1, 
+    fontSize: 16,
+    color: '#333'
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
+  // Tiêu đề các phần
+  sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 15 },
+  sectionTitle: { fontSize: 18, fontWeight: 'bold', color: '#333' },
+  filterText: { color: '#FFA500', fontWeight: '500' },
+  viewAllText: { color: '#FFA500', fontWeight: '500' },
+  
+  // Danh mục cuộn ngang
+  categoryScroll: { marginBottom: 30 },
+  categoryItem: { marginRight: 15, alignItems: 'center' },
+  categoryImg: { width: 110, height: 75, borderRadius: 10, marginBottom: 8 },
+  categoryText: { fontWeight: '600', color: '#444' },
+  
+  // Card món ăn phổ biến
+  popularRow: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 20 },
+  card: { width: '48%', backgroundColor: '#fff', borderRadius: 12, padding: 10, borderWidth: 1, borderColor: '#f0f0f0' },
+  cardImg: { width: '100%', height: 110, borderRadius: 8, marginBottom: 10 },
+  cardTitle: { fontWeight: 'bold', fontSize: 16, color: '#333' },
+  cardSub: { color: '#888', fontSize: 12, marginVertical: 4 },
+  cardPrice: { fontWeight: 'bold', fontSize: 16, color: '#333' }
 });
